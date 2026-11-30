@@ -1,0 +1,7 @@
+# NumPy 2 changes uint8 arithmetic (used for the HSV colour bounds) and removes
+# np.int0, so stay on NumPy 1.x.
+numpy<2
+opencv-python==4.6.0.66
+imutils==0.5.4
+Pillow
+matplotlib

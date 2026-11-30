@@ -1,0 +1,29 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Original notebooks (kept locally; the code now lives in src/)
+notebooks/
+.ipynb_checkpoints/
+
+# data/ is ignored by default: videos, frames, model weights and generated
+# output stay local. Only the small files listed below are tracked.
+data/*
+!data/halfcourt.jpg
+!data/MobileNetSSD_deploy.prototxt.txt
+!data/model_data/
+data/model_data/*
+!data/model_data/*.txt
+!data/imgs/
+data/imgs/*
+!data/imgs/.gitkeep
+!data/source_img/
+data/source_img/*
+!data/source_img/.gitkeep
