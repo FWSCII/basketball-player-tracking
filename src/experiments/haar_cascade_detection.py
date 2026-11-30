@@ -7,12 +7,14 @@ class opencvs():
         cap = cv2.VideoCapture('2.mp4')
 
         #告诉OpenCV使用什么识别分类器
-        classfier = cv2.CascadeClassifier("C:\\Users\\31169\\AppData\\Local\\Programs\\Python\\Python39\\Lib\\site-packages\\cv2\\data\\haarcascade_fullbody.xml")
+        classfier = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_fullbody.xml")
 
         while cap.isOpened():
 
             #读取一帧数据
             ok, frame = cap.read()
+            if not ok:
+                break
             #显示方向
             frame = cv2.flip(frame,1)
 

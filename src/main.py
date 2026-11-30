@@ -70,7 +70,7 @@ def getFirstFrameFromVid(vidname):
     return frameone
 
 def SmallBoxPos(startX,startY,endX,endY):
-    return [int(startX+0.05*(endX-startX)),int(startY+0.05*(endY-startY)),int(startX+0.95*(endX-startX)),int(startY+0.05*(endY-startY))]
+    return [int(startX+0.05*(endX-startX)),int(startY+0.05*(endY-startY)),int(startX+0.95*(endX-startX)),int(startY+0.5*(endY-startY))]
 
 video_name = '2.mp4'
 #Open standard halfcourt map
@@ -117,6 +117,8 @@ while True:
     if ret_val is False:
         break
     frameL = imutils.resize(frameL, width=1080)
+    src=frameL.copy()
+    hsv = cv2.cvtColor(src, cv2.COLOR_BGR2HSV)
     (h, w) = frameL.shape[:2]
     blob = cv2.dnn.blobFromImage(cv2.resize(frameL, (300, 300)), 0.007843, (300, 300), 127.5)
     net.setInput(blob)
@@ -143,12 +145,12 @@ while True:
                 guestPercentage=extrace_object_demo2(color[1][0],color[1][1],SmallStartY,SmallStartX,SmallEndY,SmallEndX)
                 #refPercentage=extrace_object_demo2(color[2][0],color[2][1],SmallStartY,SmallStartX,SmallEndY,SmallEndX)
                 #if(Offensedefense=='Offense' and int(homePercentage)==max(int(guestPercentage),int(guestPercentage),int(refPercentage))):
-                if(homePercentage>=guestPercentage):
+                if(homePercentage<=guestPercentage):
                     label="home"
                     cv2.circle(frameL, (int(bottom_Pos[0]),int(bottom_Pos[1])), point_size, point_color_home, thickness)
                     cv2.circle(frameR, (int(new_Loc[0]),int(new_Loc[1])), point_size, point_color_home, thickness)
                 #elif(Offensedefense=='Defense' and int(guestPercentage)==max(int(guestPercentage),int(guestPercentage),int(refPercentage))):
-                if(homePercentage<=guestPercentage):
+                if(homePercentage>=guestPercentage):
                     label="guest"
                     cv2.circle(frameL, (int(bottom_Pos[0]),int(bottom_Pos[1])), point_size, point_color_guest, thickness)
                     cv2.circle(frameR, (int(new_Loc[0]),int(new_Loc[1])), point_size, point_color_guest, thickness)

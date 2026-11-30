@@ -87,19 +87,13 @@ The court mapping is set up for one camera angle. For a different video:
 
 ## Known issues
 
-The code was moved from Jupyter notebooks without changing its logic, so
-existing issues remain:
-
-- **`main.py` stops with a `ZeroDivisionError`** when it checks the first
-  detected player. `SmallBoxPos()` uses `0.05` for both the top and bottom of the
-  jersey area, so its height is zero. `previous_versions/team_classification.py`
-  uses `0.5` for the bottom and doesn't have this problem.
-- **Team classification** always reads colours from the first frame, not the
-  current one. The comparison also appears to be reversed: it measures the share
-  of pixels that *don't* match each team, then picks the team with the higher
-  share.
+- **Team labels are unreliable for white and black jerseys**, including those in
+  `2.mp4`. Team classification relies on hue, which doesn't clearly separate
+  white from black. It works better when the jerseys have clearly different
+  hues.
 - **`yolo_kalman_tracking.py` needs code that isn't in this repository:** the
   `yolo3`, `yolo_matt` and `objecttracker` modules. It also needs `tqdm`, older
   versions of Keras and SciPy, and YOLOv3 weights.
-- **Some scripts in `experiments/` are unfinished** and don't run to completion.
-  `haar_cascade_detection.py` also uses a fixed Windows path for its classifier.
+- **`haar_cascade_detection.py` runs `sudo aplay 4611.wav` as an alarm** after
+  repeated detections. This may ask for your password. `aplay` is a Linux
+  command, and the sound file isn't included.

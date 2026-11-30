@@ -18,7 +18,7 @@ def extrace_object_demo2(LB,UB):
     cv.imshow('dst',dst)
     cv.waitKey(5000)
     #percentage=checkPercentage(startX,startY,endX,endY,dst)
-    return percentage
+    #return percentage
 
 
     

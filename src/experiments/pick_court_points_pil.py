@@ -4,6 +4,7 @@ from PIL import Image
 # 图片路径
 img = Image.open('halfcourt.jpg')
 img=img.resize((959,1080))
+img=np.array(img)
 a = []
 b = []
  

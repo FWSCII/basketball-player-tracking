@@ -127,6 +127,8 @@ while True:
     if ret_val is False:
         break
     frameL = imutils.resize(frameL, width=1080)
+    src=frameL.copy()
+    hsv = cv2.cvtColor(src, cv2.COLOR_BGR2HSV)
     (h, w) = frameL.shape[:2]
     blob = cv2.dnn.blobFromImage(cv2.resize(frameL, (300, 300)), 0.007843, (300, 300), 127.5)
     net.setInput(blob)
@@ -151,7 +153,7 @@ while True:
                 
                 homePercentage=extrace_object_demo2(color[0][0],color[0][1],SmallStartY,SmallStartX,SmallEndY,SmallEndX)
                 guestPercentage=extrace_object_demo2(color[1][0],color[1][1],SmallStartY,SmallStartX,SmallEndY,SmallEndX)
-                if(int(homePercentage)>int(guestPercentage)):
+                if(homePercentage<guestPercentage):
                     label="home"
                     cv2.circle(frameL, (int(bottom_Pos[0]),int(bottom_Pos[1])), point_size, (250,0,250), 8)
                     

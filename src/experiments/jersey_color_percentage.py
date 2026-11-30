@@ -22,12 +22,12 @@ def extrace_object_demo2(LB,UB,startX,startY,endX,endY):
 
     
 def toHSVLowerUpper(B,G,R):
+    global lowerBond,upperBond
     color = np.uint8([[[B,G,R]]])
     hsv_color = cv.cvtColor(color, cv.COLOR_BGR2HSV)
     hue = hsv_color[0][0][0]
     lowerBond=[hue-10,10,10]
     upperBond=[hue+10,255,255]
-    getBoundaries(lowerBond,upperBond)
 
 
 def getposBgr(event, x, y, flags, param):

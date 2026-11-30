@@ -8,7 +8,9 @@ else:
     rval=False
 while rval:
     rval,frame=vc.read()
-    cv2.imwrite('source_img、'+str(c)+'.jpg',frame)
+    if not rval:
+        break
+    cv2.imwrite('source_img/'+str(c)+'.jpg',frame)
     c=c+1
     cv2.waitKey(1)
 vc.release()

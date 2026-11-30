@@ -2,6 +2,7 @@ import cv2
 from matplotlib import pyplot as plt
 img = cv2.imread('example.jpeg')
 plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.show()
 
 #sample code from https://zhuanlan.zhihu.com/p/159549597
 img = cv2.imread('example.jpeg')
@@ -15,6 +16,7 @@ cropped_image = img[start_row:end_row, start_col:end_col]
 print(f'crop image shape:{cropped_image.shape}')
 plt.axis('off')
 plt.imshow(cv2.cvtColor(cropped_image, cv2.COLOR_BGR2RGB))
+plt.show()
 
 #sample code from https://blog.csdn.net/a13602955218/article/details/84260237
 import numpy as np
