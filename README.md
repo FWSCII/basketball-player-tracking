@@ -70,6 +70,7 @@ The demo was made with the current `main.py`, using all 517 frames of the clip:
 │   └── experiments/          # CamShift, Haar cascades, homography, colour masks
 ├── data/                     # Input files and output; run scripts from here
 ├── results/                  # Demo GIF and full result video
+├── third_party_licenses/     # Licenses for code and files from other projects
 └── requirements.txt
 ```
 
@@ -148,6 +149,8 @@ The court mapping is set up for one camera angle. For a different video:
 - `yolo_kalman_tracking.py` is an unfinished experiment that `main.py` doesn't
   use. It's closely based on
   [keras-yolov3-KF-objectTracking](https://github.com/mattzheng/keras-yolov3-KF-objectTracking)
-  by mattzheng (MIT License, Copyright (c) 2018 qqwweee).
+  by mattzheng (MIT License, Copyright (c) 2018 qqwweee). The text files in
+  `data/model_data/` are copied from the same project. See the
+  [full license](third_party_licenses/keras-yolov3-KF-objectTracking-LICENSE.txt).
 - `image_processing_basics.py` uses sample code from the sources linked in that
   file.
